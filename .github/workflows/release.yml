@@ -9,7 +9,7 @@ permissions:
 jobs:
   # ① 프런트엔드 정적 내보내기(한 번 수행), 산출물을 각 플랫폼 크로스 컴파일에서 재사용
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,7 +29,7 @@ jobs:
   # ② 5개 플랫폼 크로스 컴파일(프런트엔드 내장) + zip 패키징
   binaries:
     needs: frontend
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         include:
@@ -79,7 +79,7 @@ jobs:
   # ③ 모든 zip 을 모아 → GitHub Release 생성
   release:
     needs: binaries
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -102,7 +102,7 @@ jobs:
   #    내려갔고 이 포크는 그 네임스페이스에 push 권한도 없어, 이 포크 소유의 ghcr 네임스페이스로 발행한다.
   docker:
     needs: [binaries]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
