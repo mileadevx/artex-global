@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   links:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       # python3 는 ubuntu-latest 러너에 기본 설치되어 있고, 스크립트는 표준
